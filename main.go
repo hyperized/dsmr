@@ -39,11 +39,7 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	// HTTP server
-	mux := http.NewServeMux()
-	mux.Handle("/", http.RedirectHandler("/metrics", http.StatusFound))
-	mux.Handle("/metrics", promhttp.Handler())
-	srv := &http.Server{Addr: *listenFlag, Handler: mux}
+	srv := newServer(*listenFlag)
 
 	go func() {
 		slog.Info("starting prometheus webserver", "addr", *listenFlag)
@@ -118,6 +114,32 @@ func main() {
 	}
 
 	slog.Info("shutdown complete")
+}
+
+// HTTP server timeouts. A scrape sends one small GET and Prometheus gives up
+// after scrape_timeout (10s by default), so a client that needs longer than
+// these is not a scraper. WriteTimeout sits above scrape_timeout so a slow
+// scrape still gets a complete answer.
+const (
+	readHeaderTimeout = 5 * time.Second
+	readTimeout       = 10 * time.Second
+	writeTimeout      = 15 * time.Second
+	idleTimeout       = 60 * time.Second
+)
+
+// newServer builds the metrics HTTP server for addr. It is not started.
+func newServer(addr string) *http.Server {
+	mux := http.NewServeMux()
+	mux.Handle("/", http.RedirectHandler("/metrics", http.StatusFound))
+	mux.Handle("/metrics", promhttp.Handler())
+	return &http.Server{
+		Addr:              addr,
+		Handler:           mux,
+		ReadHeaderTimeout: readHeaderTimeout,
+		ReadTimeout:       readTimeout,
+		WriteTimeout:      writeTimeout,
+		IdleTimeout:       idleTimeout,
+	}
 }
 
 // knownP1Prefixes lists USB-to-serial port name patterns used by common P1 cables.

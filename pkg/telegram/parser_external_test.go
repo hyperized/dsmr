@@ -3,6 +3,8 @@ package telegram_test
 import (
 	"errors"
 	"fmt"
+	"log/slog"
+	"os"
 	"slices"
 	"strings"
 	"sync/atomic"
@@ -246,4 +248,27 @@ func TestTelegramsEarlyBreak(t *testing.T) {
 		break
 	}
 	assert.Equal(t, 1, count)
+}
+
+func FuzzParserTelegrams(f *testing.F) {
+	contents, err := os.ReadFile("../../examples/telegram_v5_0_2.txt")
+	require.NoError(f, err)
+	f.Add(string(contents), false)
+	f.Add(string(contents), true)
+
+	// The parser logs every rejected line; at fuzzing rates that drowns the output.
+	slog.SetDefault(slog.New(slog.DiscardHandler))
+
+	f.Fuzz(func(t *testing.T, input string, validateCRC bool) {
+		p := telegram.NewParser(strings.NewReader(input),
+			telegram.WithLineEnding("\n"),
+			telegram.WithCRCValidation(validateCRC))
+		for tg := range p.Telegrams() {
+			_ = tg.String()
+			for _, d := range tg.All() {
+				_ = d.TypedValues()
+				_ = d.String()
+			}
+		}
+	})
 }
