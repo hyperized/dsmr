@@ -23,7 +23,7 @@ Connects to the P1 serial port on a Dutch smart meter, parses each telegram, and
 
 ## Requirements
 
-- Go 1.26+
+- Go 1.27+
 - A P1 USB cable connected to your smart meter's P1 port
 
 ## Development
