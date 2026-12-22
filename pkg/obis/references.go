@@ -11,6 +11,15 @@ import (
 	"github.com/hyperized/dsmr/pkg/cosem"
 )
 
+// Format strings used by more than one OBIS reference.
+const (
+	formatTimestamp = "TST"
+	formatString96  = "S0..96"
+	formatF9x3      = "F9(3,3)"
+	formatF5x3      = "F5(3,3)"
+	formatF5x0      = "F5(0,0)"
+)
+
 // Metric holds the Prometheus metric name for an OBIS reference.
 // An empty name means no gauge is registered for that OBIS code.
 type Metric struct {
@@ -142,7 +151,7 @@ var References = map[string]*Reference{
 			tag:          cosem.TagOctetString,
 			class:        cosem.Data,
 			attribute:    cosem.Value,
-			formatString: "TST",
+			formatString: formatTimestamp,
 		},
 	},
 	"0-0:96.1.1": {
@@ -155,7 +164,7 @@ var References = map[string]*Reference{
 			class:        cosem.Data,
 			attribute:    cosem.Value,
 			length:       96,
-			formatString: "S0..96",
+			formatString: formatString96,
 		},
 	},
 
@@ -176,7 +185,7 @@ var References = map[string]*Reference{
 			length:          9,
 			minimumDecimals: 3,
 			maximumDecimals: 3,
-			formatString:    "F9(3,3)",
+			formatString:    formatF9x3,
 		},
 	},
 	"1-0:1.8.2": {
@@ -195,7 +204,7 @@ var References = map[string]*Reference{
 			length:          9,
 			minimumDecimals: 3,
 			maximumDecimals: 3,
-			formatString:    "F9(3,3)",
+			formatString:    formatF9x3,
 		},
 	},
 	"1-0:2.8.1": {
@@ -214,7 +223,7 @@ var References = map[string]*Reference{
 			length:          9,
 			minimumDecimals: 3,
 			maximumDecimals: 3,
-			formatString:    "F9(3,3)",
+			formatString:    formatF9x3,
 		},
 	},
 	"1-0:2.8.2": {
@@ -233,7 +242,7 @@ var References = map[string]*Reference{
 			length:          9,
 			minimumDecimals: 3,
 			maximumDecimals: 3,
-			formatString:    "F9(3,3)",
+			formatString:    formatF9x3,
 		},
 	},
 
@@ -270,7 +279,7 @@ var References = map[string]*Reference{
 			length:          5,
 			minimumDecimals: 3,
 			maximumDecimals: 3,
-			formatString:    "F5(3,3)",
+			formatString:    formatF5x3,
 		},
 	},
 	"1-0:2.7.0": {
@@ -289,7 +298,7 @@ var References = map[string]*Reference{
 			length:          5,
 			minimumDecimals: 3,
 			maximumDecimals: 3,
-			formatString:    "F5(3,3)",
+			formatString:    formatF5x3,
 		},
 	},
 
@@ -307,7 +316,7 @@ var References = map[string]*Reference{
 			class:        cosem.Data,
 			attribute:    cosem.Value,
 			length:       5,
-			formatString: "F5(0,0)",
+			formatString: formatF5x0,
 		},
 	},
 	"0-0:96.7.9": {
@@ -323,7 +332,7 @@ var References = map[string]*Reference{
 			class:        cosem.Data,
 			attribute:    cosem.Value,
 			length:       5,
-			formatString: "F5(0,0)",
+			formatString: formatF5x0,
 		},
 	},
 	"1-0:99.97.0": {
@@ -335,7 +344,7 @@ var References = map[string]*Reference{
 			tag:          cosem.TagOctetString,
 			class:        cosem.GenericProfile,
 			attribute:    cosem.Buffer,
-			formatString: "TST",
+			formatString: formatTimestamp,
 		},
 	},
 
@@ -353,7 +362,7 @@ var References = map[string]*Reference{
 			class:        cosem.Data,
 			attribute:    cosem.Value,
 			length:       5,
-			formatString: "F5(0,0)",
+			formatString: formatF5x0,
 		},
 	},
 	"1-0:52.32.0": {
@@ -370,7 +379,7 @@ var References = map[string]*Reference{
 			class:        cosem.Data,
 			attribute:    cosem.Value,
 			length:       5,
-			formatString: "F5(0,0)",
+			formatString: formatF5x0,
 		},
 	},
 	"1-0:72.32.0": {
@@ -387,7 +396,7 @@ var References = map[string]*Reference{
 			class:        cosem.Data,
 			attribute:    cosem.Value,
 			length:       5,
-			formatString: "F5(0,0)",
+			formatString: formatF5x0,
 		},
 	},
 
@@ -405,7 +414,7 @@ var References = map[string]*Reference{
 			class:        cosem.Data,
 			attribute:    cosem.Value,
 			length:       5,
-			formatString: "F5(0,0)",
+			formatString: formatF5x0,
 		},
 	},
 	"1-0:52.36.0": {
@@ -422,7 +431,7 @@ var References = map[string]*Reference{
 			class:        cosem.Data,
 			attribute:    cosem.Value,
 			length:       5,
-			formatString: "F5(0,0)",
+			formatString: formatF5x0,
 		},
 	},
 	"1-0:72.36.0": {
@@ -439,7 +448,7 @@ var References = map[string]*Reference{
 			class:        cosem.Data,
 			attribute:    cosem.Value,
 			length:       5,
-			formatString: "F5(0,0)",
+			formatString: formatF5x0,
 		},
 	},
 
@@ -591,7 +600,7 @@ var References = map[string]*Reference{
 			length:          5,
 			minimumDecimals: 3,
 			maximumDecimals: 3,
-			formatString:    "F5(3,3)",
+			formatString:    formatF5x3,
 		},
 	},
 	"1-0:41.7.0": {
@@ -611,7 +620,7 @@ var References = map[string]*Reference{
 			length:          5,
 			minimumDecimals: 3,
 			maximumDecimals: 3,
-			formatString:    "F5(3,3)",
+			formatString:    formatF5x3,
 		},
 	},
 	"1-0:61.7.0": {
@@ -631,7 +640,7 @@ var References = map[string]*Reference{
 			length:          5,
 			minimumDecimals: 3,
 			maximumDecimals: 3,
-			formatString:    "F5(3,3)",
+			formatString:    formatF5x3,
 		},
 	},
 
@@ -652,7 +661,7 @@ var References = map[string]*Reference{
 			length:          5,
 			minimumDecimals: 3,
 			maximumDecimals: 3,
-			formatString:    "F5(3,3)",
+			formatString:    formatF5x3,
 		},
 	},
 	"1-0:42.7.0": {
@@ -672,7 +681,7 @@ var References = map[string]*Reference{
 			length:          5,
 			minimumDecimals: 3,
 			maximumDecimals: 3,
-			formatString:    "F5(3,3)",
+			formatString:    formatF5x3,
 		},
 	},
 	"1-0:62.7.0": {
@@ -692,7 +701,7 @@ var References = map[string]*Reference{
 			length:          5,
 			minimumDecimals: 3,
 			maximumDecimals: 3,
-			formatString:    "F5(3,3)",
+			formatString:    formatF5x3,
 		},
 	},
 
@@ -732,7 +741,7 @@ var References = map[string]*Reference{
 			class:        cosem.Data,
 			attribute:    cosem.Value,
 			length:       96,
-			formatString: "S0..96",
+			formatString: formatString96,
 		},
 	},
 	"0-1:24.2.1": {
@@ -743,7 +752,7 @@ var References = map[string]*Reference{
 		format: Format{
 			class:        cosem.ExtendedRegister,
 			attribute:    cosem.Value,
-			formatString: "TST",
+			formatString: formatTimestamp,
 		},
 	},
 
@@ -781,7 +790,7 @@ var References = map[string]*Reference{
 			class:        cosem.Data,
 			attribute:    cosem.Value,
 			length:       96,
-			formatString: "S0..96",
+			formatString: formatString96,
 		},
 	},
 	"0-2:24.2.1": {
@@ -791,7 +800,7 @@ var References = map[string]*Reference{
 		format: Format{
 			class:        cosem.ExtendedRegister,
 			attribute:    cosem.Value,
-			formatString: "TST",
+			formatString: formatTimestamp,
 		},
 	},
 
@@ -829,7 +838,7 @@ var References = map[string]*Reference{
 			class:        cosem.Data,
 			attribute:    cosem.Value,
 			length:       96,
-			formatString: "S0..96",
+			formatString: formatString96,
 		},
 	},
 	"0-3:24.2.1": {
@@ -839,7 +848,7 @@ var References = map[string]*Reference{
 		format: Format{
 			class:        cosem.ExtendedRegister,
 			attribute:    cosem.Value,
-			formatString: "TST",
+			formatString: formatTimestamp,
 		},
 	},
 
@@ -877,7 +886,7 @@ var References = map[string]*Reference{
 			class:        cosem.Data,
 			attribute:    cosem.Value,
 			length:       96,
-			formatString: "S0..96",
+			formatString: formatString96,
 		},
 	},
 	"0-4:24.2.1": {
@@ -887,7 +896,7 @@ var References = map[string]*Reference{
 		format: Format{
 			class:        cosem.ExtendedRegister,
 			attribute:    cosem.Value,
-			formatString: "TST",
+			formatString: formatTimestamp,
 		},
 	},
 }
